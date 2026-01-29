@@ -1,0 +1,70 @@
+@use "colours";
+
+body {
+  :global(.tag-grey) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$mid-grey;
+    border-color: colours.$mid-grey;
+  }
+
+  :global(.tag-default) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$sysSignalDefault;
+    border-color: colours.$sysSignalDefault;
+  }
+
+  :global(.tag-pink) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$pink;
+    border-color: colours.$pink;
+  }
+
+  :global(.tag-red) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$sysSignalCompetitor;
+    border-color: colours.$sysSignalCompetitor;
+  }
+
+  :global(.tag-brown) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$light-brown;
+    border-color: colours.$light-brown;
+  }
+
+  :global(.tag-orange) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$orange;
+    border-color: colours.$orange;
+  }
+
+  :global(.tag-yellow) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$gold200;
+    border-color: colours.$gold200;
+  }
+
+  :global(.tag-green) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$light-green;
+    border-color: colours.$light-green;
+  }
+
+  :global(.tag-blue) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$sysSignalKeyword;
+    border-color: colours.$blue200;
+  }
+
+  :global(.tag-purple) {
+    color: rgba(0, 0, 0, 0.75);
+    background-color: colours.$purple200;
+    border-color: colours.$purple200;
+  }
+
+  :global(.tag) {
+    padding: 2px 4px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+  }
+}

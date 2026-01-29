@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.untitledui.com)",
+      "Bash(xargs sed:*)",
+      "Bash(npm install)",
+      "Bash(npx tsc:*)",
+      "Bash(pkill:*)",
+      "Bash(npm run dev:*)",
+      "WebFetch(domain:www.ui-skills.com)",
+      "Bash(ls:*)",
+      "WebFetch(domain:www.radix-ui.com)",
+      "WebFetch(domain:catalyst.tailwindui.com)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm ls:*)",
+      "Bash(npx vite build:*)",
+      "WebFetch(domain:polaris-react.shopify.com)",
+      "mcp__plugin_compound-engineering_context7__resolve-library-id",
+      "mcp__plugin_compound-engineering_context7__query-docs",
+      "WebSearch",
+      "WebFetch(domain:ariakit.org)",
+      "Bash(wc:*)",
+      "Bash(du:*)",
+      "WebFetch(domain:ui.shadcn.com)",
+      "WebFetch(domain:www.joshwcomeau.com)",
+      "WebFetch(domain:kentcdodds.com)",
+      "WebFetch(domain:www.patterns.dev)",
+      "Bash(find:*)",
+      "mcp__figma__get_figma_data",
+      "Bash(git symbolic-ref:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run:*)",
+      "Bash(git init:*)",
+      "Bash(gh auth:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

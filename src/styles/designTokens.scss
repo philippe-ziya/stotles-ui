@@ -1,0 +1,156 @@
+/* Primitives */
+/* Figma: https://www.figma.com/design/bH5c5Hh9lYRJQs2ytLlv2o/Stotles-DS---Design-Tokens-v1.0?node-id=303-363&p=f&t=MbajowiznGhsxRAD-0 */
+/* Last updated: 2025-04-04 */
+
+@mixin font($font-map) {
+  @each $property, $value in $font-map {
+    #{$property}: $value;
+  }
+}
+
+/* Font Family */
+$font-family-app: "Inter", sans-serif;
+
+/* Size tokens */
+$font-size-900: 42px;
+$font-size-800: 35px;
+$font-size-700: 29px;
+$font-size-600: 24px;
+$font-size-500: 20px;
+$font-size-400: 17px;
+$font-size-300: 14px;
+$font-size-200: 12px;
+$font-size-100: 10px;
+
+/* Weight tokens */
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+/* Line height tokens */
+$line-height-narrow: 1.25;
+$line-height-regular: 1.5;
+$line-height-wide: 1.75;
+
+/* Headings */
+$heading-xxl: (
+  font-family: $font-family-app,
+  font-size: $font-size-900,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-xl: (
+  font-family: $font-family-app,
+  font-size: $font-size-800,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-l: (
+  font-family: $font-family-app,
+  font-size: $font-size-700,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-m: (
+  font-family: $font-family-app,
+  font-size: $font-size-600,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-s: (
+  font-family: $font-family-app,
+  font-size: $font-size-500,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-xs: (
+  font-family: $font-family-app,
+  font-size: $font-size-400,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+$heading-xxs: (
+  font-family: $font-family-app,
+  font-size: $font-size-300,
+  font-weight: $font-weight-bold,
+  line-height: $line-height-narrow,
+);
+
+/* Subheadings */
+$sub-heading-m: (
+  font-family: $font-family-app,
+  font-size: $font-size-600,
+  font-weight: $font-weight-semibold,
+  line-height: $line-height-narrow,
+);
+
+$sub-heading-s: (
+  font-family: $font-family-app,
+  font-size: $font-size-500,
+  font-weight: $font-weight-semibold,
+  line-height: $line-height-narrow,
+);
+
+$sub-heading-xs: (
+  font-family: $font-family-app,
+  font-size: $font-size-400,
+  font-weight: $font-weight-semibold,
+  line-height: $line-height-narrow,
+);
+
+$sub-heading-xxs: (
+  font-family: $font-family-app,
+  font-size: $font-size-300,
+  font-weight: $font-weight-semibold,
+  line-height: $line-height-narrow,
+);
+
+/* Body */
+$body-l: (
+  font-family: $font-family-app,
+  font-size: $font-size-400,
+  font-weight: $font-weight-regular,
+  line-height: $line-height-regular,
+);
+
+$body-l-strong: (
+  font-family: $font-family-app,
+  font-size: $font-size-400,
+  font-weight: $font-weight-medium,
+  line-height: $line-height-regular,
+);
+
+$body-m: (
+  font-family: $font-family-app,
+  font-size: $font-size-300,
+  font-weight: $font-weight-regular,
+  line-height: $line-height-regular,
+);
+
+$body-m-strong: (
+  font-family: $font-family-app,
+  font-size: $font-size-300,
+  font-weight: $font-weight-medium,
+  line-height: $line-height-regular,
+);
+
+$body-s: (
+  font-family: $font-family-app,
+  font-size: $font-size-200,
+  font-weight: $font-weight-regular,
+  line-height: $line-height-regular,
+);
+
+$body-s-strong: (
+  font-family: $font-family-app,
+  font-size: $font-size-200,
+  font-weight: $font-weight-medium,
+  line-height: $line-height-regular,
+);
