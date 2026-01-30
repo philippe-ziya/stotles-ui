@@ -1,12 +1,18 @@
 // Basic single-select dropdown
+//
+// This component uses Radix UI Select primitives which provide built-in keyboard navigation
+// (Arrow keys, Enter, Space, Escape) and accessibility. No custom keyboard handling needed.
+//
+// Portal Usage: We use Radix Portal to render dropdown content outside the DOM hierarchy.
+// This prevents clipping in modals, scrollable containers, and overflow:hidden parents.
 
-import { forwardRef, ComponentPropsWithoutRef } from "react";
+import { ComponentPropsWithoutRef, Ref, forwardRef } from "react";
 import styled from "@emotion/styled";
 import * as SelectPrimitive from "@radix-ui/react-select";
 
 import UIcon from "lib/icons/untitled_ui/UIcon";
 import { fadeInAndSlideUp } from "styles/animations";
-import type { SelectOption, BaseSelectProps } from "./shared";
+import { CheckIcon, type SelectOption, type BaseSelectProps } from "./shared";
 
 // --- Types ---
 
@@ -20,78 +26,68 @@ export interface SelectProps extends Omit<BaseSelectProps, "align" | "side"> {
 
 // --- Component ---
 
-const Select = forwardRef<HTMLButtonElement, SelectProps>(
-  (
-    {
-      placeholder = "Select an option",
-      options,
-      disabled,
-      error,
-      fullWidth,
-      align = "start",
-      side = "bottom",
-      value,
-      onValueChange,
-      defaultValue,
-      ...rest
-    },
-    ref
-  ) => {
-    return (
-      <SelectPrimitive.Root
-        disabled={disabled}
-        value={value}
-        onValueChange={onValueChange}
-        defaultValue={defaultValue}
-        {...rest}
-      >
-        <StyledTrigger
-          ref={ref}
-          $error={error}
-          $fullWidth={fullWidth}
-          aria-label="Select"
-        >
-          <SelectPrimitive.Value placeholder={placeholder} />
-          <StyledIcon>
-            <UIcon icon="chevronDown" size={16} />
-          </StyledIcon>
-        </StyledTrigger>
+const SelectInternal = (
+  {
+    placeholder = "Select an option",
+    options,
+    disabled,
+    error,
+    fullWidth,
+    align = "start",
+    side = "bottom",
+    value,
+    onValueChange,
+    defaultValue,
+    ...rest
+  }: SelectProps,
+  ref: Ref<HTMLButtonElement>
+) => {
+  return (
+    <SelectPrimitive.Root
+      disabled={disabled}
+      value={value}
+      onValueChange={onValueChange}
+      defaultValue={defaultValue}
+      {...rest}
+    >
+      <StyledTrigger ref={ref} error={error} fullWidth={fullWidth} aria-label="Select">
+        <SelectPrimitive.Value placeholder={placeholder} />
+        <StyledIcon>
+          <UIcon icon="chevronDown" size={16} />
+        </StyledIcon>
+      </StyledTrigger>
 
-        <SelectPrimitive.Portal>
-          <StyledContent position="popper" align={align} side={side} sideOffset={4}>
-            <StyledViewport>
-              {options.map((option) => (
-                <StyledItem
-                  key={option.value}
-                  value={option.value}
-                  disabled={option.disabled}
-                >
-                  <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
-                  <StyledItemIndicator>
-                    <UIcon icon="checkOutlined" size={16} />
-                  </StyledItemIndicator>
-                </StyledItem>
-              ))}
-            </StyledViewport>
-          </StyledContent>
-        </SelectPrimitive.Portal>
-      </SelectPrimitive.Root>
-    );
-  }
-);
+      <SelectPrimitive.Portal>
+        <StyledContent position="popper" align={align} side={side} sideOffset={4}>
+          <StyledViewport>
+            {options.map((option) => (
+              <StyledItem key={option.value} value={option.value} disabled={option.disabled}>
+                <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
+                <StyledItemIndicator>
+                  <UIcon icon="checkOutlined" size={16} />
+                </StyledItemIndicator>
+              </StyledItem>
+            ))}
+          </StyledViewport>
+        </StyledContent>
+      </SelectPrimitive.Portal>
+    </SelectPrimitive.Root>
+  );
+};
 
+const Select = forwardRef(SelectInternal);
 Select.displayName = "Select";
 export default Select;
 
 // --- Styled Components ---
 
 interface TriggerProps {
-  $error?: boolean;
-  $fullWidth?: boolean;
+  error?: boolean;
+  fullWidth?: boolean;
 }
 
 const StyledTrigger = styled(SelectPrimitive.Trigger)<TriggerProps>(
-  ({ theme, $error, $fullWidth }) => ({
+  ({ theme, error, fullWidth }) => ({
     all: "unset",
     display: "inline-flex",
     alignItems: "center",
@@ -102,30 +98,26 @@ const StyledTrigger = styled(SelectPrimitive.Trigger)<TriggerProps>(
     fontSize: theme.font.fontSize300,
     color: theme.colors.sysTextDefault,
     backgroundColor: theme.colors.sysBackgroundDefault,
-    border: `1px solid ${$error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
+    border: `1px solid ${error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
     borderRadius: 4,
     cursor: "pointer",
     transition: "border-color 0.2s, background-color 0.2s",
-    width: $fullWidth ? "100%" : "auto",
+    width: fullWidth ? "100%" : "auto",
     minWidth: 180,
     height: 32,
     padding: "0 12px",
 
     "&:hover:not(:disabled)": {
-      borderColor: $error
-        ? theme.colors.sysDestructiveHover
-        : theme.colors.sysPrimaryHover,
+      borderColor: error ? theme.colors.sysDestructiveHover : theme.colors.sysPrimaryHover,
     },
 
     "&:focus-visible": {
-      outline: `2px solid ${$error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
+      outline: `2px solid ${error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
       outlineOffset: 1,
     },
 
     "&[data-state='open']": {
-      borderColor: $error
-        ? theme.colors.sysDestructiveDefault
-        : theme.colors.sysPrimaryDefault,
+      borderColor: error ? theme.colors.sysDestructiveDefault : theme.colors.sysPrimaryDefault,
     },
 
     "&[data-disabled]": {
@@ -202,10 +194,8 @@ const StyledItem = styled(SelectPrimitive.Item)(({ theme }) => ({
   },
 }));
 
-const StyledItemIndicator = styled(SelectPrimitive.ItemIndicator)(
-  ({ theme }) => ({
-    display: "flex",
-    alignItems: "center",
-    color: theme.colors.sysPrimaryDefault,
-  })
-);
+const StyledItemIndicator = styled(SelectPrimitive.ItemIndicator)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  color: theme.colors.sysPrimaryDefault,
+}));

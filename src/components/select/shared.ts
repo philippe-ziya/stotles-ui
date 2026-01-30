@@ -1,4 +1,12 @@
 // Types and shared styled components for select family
+//
+// Portal Usage: We use Radix Portals to render dropdown content outside the DOM hierarchy.
+// This prevents clipping in modals, scrollable containers, and overflow:hidden parents.
+// If z-index issues arise, adjust the zIndex value rather than removing Portals.
+//
+// Custom Triggers: We use custom trigger components instead of the Button component because
+// Select triggers have unique UX requirements: placeholder color differentiation, chevron
+// rotation on open, and value display with truncation. Button's API doesn't cleanly support these.
 
 import { ComponentPropsWithoutRef } from "react";
 import styled from "@emotion/styled";
@@ -28,14 +36,14 @@ export interface BaseSelectProps
 // --- Shared Styled Components ---
 
 interface TriggerStyleProps {
-  $error?: boolean;
-  $fullWidth?: boolean;
-  $disabled?: boolean;
-  $hasValue?: boolean;
+  error?: boolean;
+  fullWidth?: boolean;
+  isDisabled?: boolean;
+  hasValue?: boolean;
 }
 
 export const PopoverTrigger = styled.button<TriggerStyleProps>(
-  ({ theme, $error, $fullWidth, $disabled, $hasValue }) => ({
+  ({ theme, error, fullWidth, isDisabled, hasValue }) => ({
     all: "unset",
     display: "inline-flex",
     alignItems: "center",
@@ -44,37 +52,37 @@ export const PopoverTrigger = styled.button<TriggerStyleProps>(
     boxSizing: "border-box",
     fontFamily: theme.fontFamily,
     fontSize: theme.font.fontSize300,
-    color: $hasValue ? theme.colors.sysTextDefault : theme.colors.sysTextPlaceholder,
-    backgroundColor: $disabled
+    color: hasValue ? theme.colors.sysTextDefault : theme.colors.sysTextPlaceholder,
+    backgroundColor: isDisabled
       ? theme.colors.sysBackgroundInactive
       : theme.colors.sysBackgroundDefault,
-    border: `1px solid ${$error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
+    border: `1px solid ${error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
     borderRadius: 4,
-    cursor: $disabled ? "not-allowed" : "pointer",
+    cursor: isDisabled ? "not-allowed" : "pointer",
     transition: "border-color 0.2s, background-color 0.2s",
-    width: $fullWidth ? "100%" : "auto",
+    width: fullWidth ? "100%" : "auto",
     minWidth: 180,
     height: 32,
     padding: "0 12px",
 
-    ...(!$disabled && {
+    ...(!isDisabled && {
       "&:hover": {
-        borderColor: $error
+        borderColor: error
           ? theme.colors.sysDestructiveHover
           : theme.colors.sysPrimaryHover,
       },
       "&:focus-visible": {
-        outline: `2px solid ${$error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
+        outline: `2px solid ${error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
         outlineOffset: 1,
       },
       "&[data-state='open']": {
-        borderColor: $error
+        borderColor: error
           ? theme.colors.sysDestructiveDefault
           : theme.colors.sysPrimaryDefault,
       },
     }),
 
-    ...($disabled && {
+    ...(isDisabled && {
       color: theme.colors.sysTextInactive,
       borderColor: theme.colors.sysBorderDecorative,
     }),
@@ -82,7 +90,7 @@ export const PopoverTrigger = styled.button<TriggerStyleProps>(
 );
 
 export const MultiSelectTrigger = styled.button<TriggerStyleProps>(
-  ({ theme, $error, $fullWidth, $disabled, $hasValue }) => ({
+  ({ theme, error, fullWidth, isDisabled, hasValue }) => ({
     all: "unset",
     display: "inline-flex",
     alignItems: "center",
@@ -91,37 +99,37 @@ export const MultiSelectTrigger = styled.button<TriggerStyleProps>(
     boxSizing: "border-box",
     fontFamily: theme.fontFamily,
     fontSize: theme.font.fontSize300,
-    color: $hasValue ? theme.colors.sysTextDefault : theme.colors.sysTextPlaceholder,
-    backgroundColor: $disabled
+    color: hasValue ? theme.colors.sysTextDefault : theme.colors.sysTextPlaceholder,
+    backgroundColor: isDisabled
       ? theme.colors.sysBackgroundInactive
       : theme.colors.sysBackgroundDefault,
-    border: `1px solid ${$error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
+    border: `1px solid ${error ? theme.colors.sysDestructiveDefault : theme.colors.sysBorderDecorative}`,
     borderRadius: 4,
-    cursor: $disabled ? "not-allowed" : "pointer",
+    cursor: isDisabled ? "not-allowed" : "pointer",
     transition: smoothTransition,
-    width: $fullWidth ? "100%" : "auto",
+    width: fullWidth ? "100%" : "auto",
     minWidth: 180,
     minHeight: 32,
     padding: "4px 12px",
 
-    ...(!$disabled && {
+    ...(!isDisabled && {
       "&:hover": {
-        borderColor: $error
+        borderColor: error
           ? theme.colors.sysDestructiveHover
           : theme.colors.sysPrimaryHover,
       },
       "&:focus-visible": {
-        outline: `2px solid ${$error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
+        outline: `2px solid ${error ? theme.colors.sysDestructiveSubtleAlt : theme.colors.sysPrimarySubtleAlt}`,
         outlineOffset: 1,
       },
       "&[data-state='open']": {
-        borderColor: $error
+        borderColor: error
           ? theme.colors.sysDestructiveDefault
           : theme.colors.sysPrimaryDefault,
       },
     }),
 
-    ...($disabled && {
+    ...(isDisabled && {
       color: theme.colors.sysTextInactive,
       borderColor: theme.colors.sysBorderDecorative,
     }),
@@ -135,16 +143,16 @@ export const TriggerText = styled.span({
 });
 
 interface IconWrapperProps {
-  $open?: boolean;
-  $disabled?: boolean;
+  isOpen?: boolean;
+  isDisabled?: boolean;
 }
 
-export const IconWrapper = styled.span<IconWrapperProps>(({ theme, $open, $disabled }) => ({
+export const IconWrapper = styled.span<IconWrapperProps>(({ theme, isOpen, isDisabled }) => ({
   display: "flex",
   alignItems: "center",
-  color: $disabled ? theme.colors.sysTextInactive : theme.colors.sysTextSecondary,
+  color: isDisabled ? theme.colors.sysTextInactive : theme.colors.sysTextSecondary,
   transition: "transform 0.2s",
-  transform: $open ? "rotate(180deg)" : "rotate(0deg)",
+  transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
 }));
 
 export const PopoverContent = styled(Popover.Content)(({ theme }) => ({
@@ -161,13 +169,13 @@ export const PopoverContent = styled(Popover.Content)(({ theme }) => ({
 }));
 
 interface PopoverItemProps {
-  $selected?: boolean;
-  $focused?: boolean;
-  $disabled?: boolean;
+  selected?: boolean;
+  focused?: boolean;
+  isDisabled?: boolean;
 }
 
 export const PopoverItem = styled.div<PopoverItemProps>(
-  ({ theme, $selected, $focused, $disabled }) => ({
+  ({ theme, selected, focused, isDisabled }) => ({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
@@ -176,17 +184,17 @@ export const PopoverItem = styled.div<PopoverItemProps>(
     borderRadius: 4,
     fontFamily: theme.fontFamily,
     fontSize: theme.font.fontSize300,
-    color: $disabled ? theme.colors.sysTextInactive : theme.colors.sysTextDefault,
-    cursor: $disabled ? "not-allowed" : "pointer",
+    color: isDisabled ? theme.colors.sysTextInactive : theme.colors.sysTextDefault,
+    cursor: isDisabled ? "not-allowed" : "pointer",
     outline: "none",
     userSelect: "none",
     transition: "background-color 0.15s",
 
-    ...($selected && {
+    ...(selected && {
       fontWeight: theme.font.fontWeightMedium,
     }),
 
-    ...(($focused || $selected) && !$disabled && {
+    ...((focused || selected) && !isDisabled && {
       backgroundColor: theme.colors.sysPrimarySubtle,
     }),
 
@@ -197,7 +205,7 @@ export const PopoverItem = styled.div<PopoverItemProps>(
 );
 
 export const MultiSelectItem = styled.div<PopoverItemProps>(
-  ({ theme, $selected, $focused, $disabled }) => ({
+  ({ theme, selected, focused, isDisabled }) => ({
     display: "flex",
     alignItems: "center",
     gap: 8,
@@ -205,17 +213,17 @@ export const MultiSelectItem = styled.div<PopoverItemProps>(
     borderRadius: 4,
     fontFamily: theme.fontFamily,
     fontSize: theme.font.fontSize300,
-    color: $disabled ? theme.colors.sysTextInactive : theme.colors.sysTextDefault,
-    cursor: $disabled ? "not-allowed" : "pointer",
+    color: isDisabled ? theme.colors.sysTextInactive : theme.colors.sysTextDefault,
+    cursor: isDisabled ? "not-allowed" : "pointer",
     outline: "none",
     userSelect: "none",
     transition: smoothTransition,
 
-    ...($selected && {
+    ...(selected && {
       backgroundColor: theme.colors.sysPrimarySubtle,
     }),
 
-    ...($focused && !$disabled && {
+    ...(focused && !isDisabled && {
       backgroundColor: theme.colors.sysPrimarySubtle,
     }),
 
